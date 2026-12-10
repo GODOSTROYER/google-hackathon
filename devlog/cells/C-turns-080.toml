@@ -1,0 +1,20 @@
+# Stage C budget rung: max_turns = 80 on the chosen model (MODEL is filled by run_cell.sh).
+# Edit the other knobs to the config chosen after stage B, identically in all four rungs.
+cell_id = "C-MODEL-turns-080"
+model_api = "google-cloud/MODEL"
+stage = "C"
+task_set = "core8"
+replicate = 1
+
+# knobs: names and types are harness/config.py Config.knobs(); all ten are written out so the
+# cell stays what it was if the harness defaults move. Changed vs the default: max_turns = 80.
+effort = "auto"
+max_turns = 80
+context_policy = "digest"
+verify_loop = "plan-then-verify"
+deliverable_first = true
+cache = true
+tool_surface = "full"
+prompt_variant = "router"
+max_total_tokens = 30000000
+time_budget_min = 0.0

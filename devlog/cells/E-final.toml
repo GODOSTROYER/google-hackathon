@@ -1,0 +1,21 @@
+# Stage E final artifacts: the submitted config on the submitted model, all 29 dev tasks.
+# Edit the knobs to the final config, then: APPLY_ONLY=1 MODEL=<model> devlog/run_cell.sh devlog/cells/E-final.toml,
+# commit the entry, and run again with EXPORT=1 (see README, stage E).
+cell_id = "E-MODEL-final"
+model_api = "google-cloud/MODEL"
+stage = "E"
+task_set = "dev29"
+replicate = 1
+
+# knobs: names and types are harness/config.py Config.knobs(); all ten are written out so the
+# cell stays what it was if the harness defaults move. Changed vs the default: nothing.
+effort = "auto"
+max_turns = 160
+context_policy = "digest"
+verify_loop = "plan-then-verify"
+deliverable_first = true
+cache = true
+tool_surface = "full"
+prompt_variant = "router"
+max_total_tokens = 30000000
+time_budget_min = 0.0

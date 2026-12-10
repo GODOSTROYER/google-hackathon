@@ -1,0 +1,20 @@
+# Stage D full dev set (29 tasks) on any model (MODEL is filled by run_cell.sh), replicate 1.
+# Edit the knobs to the config chosen after stages B and C, identically in every stage D cell.
+cell_id = "D-MODEL-r1"
+model_api = "google-cloud/MODEL"
+stage = "D"
+task_set = "dev29"
+replicate = 1
+
+# knobs: names and types are harness/config.py Config.knobs(); all ten are written out so the
+# cell stays what it was if the harness defaults move. Changed vs the default: nothing.
+effort = "auto"
+max_turns = 160
+context_policy = "digest"
+verify_loop = "plan-then-verify"
+deliverable_first = true
+cache = true
+tool_surface = "full"
+prompt_variant = "router"
+max_total_tokens = 30000000
+time_budget_min = 0.0

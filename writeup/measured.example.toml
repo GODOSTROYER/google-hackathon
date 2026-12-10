@@ -1,0 +1,88 @@
+# Values for the {{MEASURED: ...}} placeholders of WRITEUP.md.
+# Copy to measured.toml and fill every value from devlog/runs.jsonl and
+# devlog/attempts.jsonl (devlog/report.py prints most of them).
+# Every value must be a quoted string: it appears in the document exactly as written,
+# and a bare number is refused (TOML would turn 0.50 into 0.5).
+# An empty value means "not measured": fill.py then refuses to emit the document.
+# Regenerate this file with: python writeup/fill.py --write-example
+
+# the model_api of the submitted cell, runs.jsonl model_api
+submitted_model = ""
+
+# mean score of the submitted cell on all 29 dev tasks, runs.jsonl mean_score averaged over its replicates
+dev_score = ""
+
+# lowest and highest runs.jsonl mean_score among the replicates of the submitted cell (~3 words)
+dev_score_spread = ""
+
+# number of full-dev-set replicates of the submitted cell, attempts.jsonl replicate
+dev_replicates = ""
+
+# mean cost per task in USD of the submitted cell, runs.jsonl mean_cost_usd
+dev_cost_per_task = ""
+
+# one sentence naming the most frequent primary failure code of the submitted cell and its count, attempts.jsonl failure_code (~20 words)
+summary_top_failure = ""
+
+# markdown table, one row per model: tasks, replicates, mean score, spread, cost per task, cost per solved task, tasks solved; from devlog/report.py --by model over attempts.jsonl (~80 words)
+cross_model_table = ""
+
+# best reference-harness dev-set score and cost per task for the submitted model, devlog/reference/leaderboard_set_dev.csv; a leaderboard figure, not our measurement (~6 words)
+reference_dev_point = ""
+
+# one sentence: the plateau step and its cost per task, or that none was found in the range, and the last step's score change with n; figures/budget_curve.csv, written by devlog/figures.py budget (~25 words)
+plateau = ""
+
+# markdown table, one row per knob changed alone (verify_loop, deliverable_first, context_policy, effort, cache, tool_surface, prompt_variant): score change, cost change, n, spread; from the knob cells in attempts.jsonl (~45 words)
+ablation_table = ""
+
+# dev tasks scoring at least 0.5, runs.jsonl n_solved_05
+n_solved = ""
+
+# total cost divided by tasks scoring at least 0.5 for the submitted cell, attempts.jsonl score and cost_usd
+cost_per_solved = ""
+
+# cache_read tokens as a share of input tokens for the submitted cell, attempts.jsonl tokens (~1 words)
+cache_read_share = ""
+
+# mean minutes per task for the submitted cell, attempts.jsonl seconds
+minutes_per_task = ""
+
+# short paragraph: one dev task done by the harness and by a licensed engineer, both scored by the task's grader (attempts.jsonl score; the engineer's grade.json), time taken, where they differed; delete paragraph and heading if no comparison was run (~45 words)
+engineer_comparison = ""
+
+# attempts scoring 0, attempts.jsonl score
+zero_score_attempts = ""
+
+# attempts with any declared deliverable absent, attempts.jsonl deliverables present
+missing_deliverable_attempts = ""
+
+# failed attempts given a primary failure code, attempts.jsonl failure_code
+n_labelled = ""
+
+# the three most frequent failure codes with their counts, attempts.jsonl failure_code (~10 words)
+failure_top3 = ""
+
+# discipline with the lowest mean score and that score, attempts.jsonl discipline and score (~3 words)
+worst_discipline = ""
+
+# one paragraph on a real failed dev attempt: what the harness did, which check failed, and which mechanism let it through, described without quoting task content; taken from the trial_dir of one attempts.jsonl row (~60 words)
+failure_case = ""
+
+# two or three sentences, each naming a change that lowered the score or raised cost without gain, with its delta and n; from the knob cells in attempts.jsonl (~50 words)
+negative_results = ""
+
+# commit of the submitted harness, attempts.jsonl harness_commit
+harness_commit = ""
+
+# runs.jsonl tasks_revision of the submitted run
+dataset_revision = ""
+
+# runs.jsonl judge_model of the reported runs
+judge_model = ""
+
+# attempts.jsonl prices_version
+prices_version = ""
+
+# CONFIRMATION, not a measurement. Set to "yes" only if this is true: the method was carried out as written: iteration on eight dev tasks chosen to mirror the hidden discipline mix, one knob changed at a time, the full dev set run only for surviving configurations, the headline configuration replicated, failure codes proposed by rule and then settled by reading each attempt (section 3); the model-call cap raised from 40 to 320 in four steps (section 4, Scaling); judged tasks scored locally with the judge named in section 8 and costs from the dated price table (section 7). Edit any sentence that does not describe what was done before setting this to yes.
+method_confirmed = ""

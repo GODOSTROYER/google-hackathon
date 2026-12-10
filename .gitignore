@@ -1,0 +1,12 @@
+# Run directories (trial logs, task copies, deliverables: large, and task content must not be shared)
+/runs/
+# Secrets
+*.env
+.env
+# Caches and temp files
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+# Tracked on purpose, do not add here: devlog/attempts.jsonl, devlog/runs.jsonl (the measurements),
+# devlog/points.csv, writeup/figures/* (figures and their CSV tables), devlog/label_sample.csv.

@@ -1,0 +1,19 @@
+# Stage A baseline: harness defaults on gemma-4-26b, core-8, one replicate.
+cell_id = "A-gemma-4-26b"
+model_api = "google-cloud/gemma-4-26b"
+stage = "A"
+task_set = "core8"
+replicate = 1
+
+# knobs: names and types are harness/config.py Config.knobs(); all ten are written out so the
+# cell stays what it was if the harness defaults move. Changed vs the default: nothing.
+effort = "auto"
+max_turns = 160
+context_policy = "digest"
+verify_loop = "plan-then-verify"
+deliverable_first = true
+cache = true
+tool_surface = "full"
+prompt_variant = "router"
+max_total_tokens = 30000000
+time_budget_min = 0.0

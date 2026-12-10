@@ -1,0 +1,23 @@
+# OPTIONAL stage A baseline on gemini-4-carbon.
+# The kit's docs/models.md (2026-11-23) lists this model as submittable; the live site's guide
+# (ple-bench.com/competition/guide, read 2026-12-10) does not. Run it only after `uv run python -m kit models`
+# prints it, and confirm on Kaggle before submitting on it. devlog/prices.toml has no price for it yet,
+# so its cost_usd is null until you add the official list price.
+cell_id = "A-gemini-4-carbon"
+model_api = "google-cloud/gemini-4-carbon"
+stage = "A"
+task_set = "core8"
+replicate = 1
+
+# knobs: names and types are harness/config.py Config.knobs(); all ten are written out so the
+# cell stays what it was if the harness defaults move. Changed vs the default: nothing.
+effort = "auto"
+max_turns = 160
+context_policy = "digest"
+verify_loop = "plan-then-verify"
+deliverable_first = true
+cache = true
+tool_surface = "full"
+prompt_variant = "router"
+max_total_tokens = 30000000
+time_budget_min = 0.0

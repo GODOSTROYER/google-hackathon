@@ -1,0 +1,48 @@
+# List prices in USD per 1M tokens, checked 2026-12-11.
+# Sources: ai.google.dev/gemini-api/docs/pricing (Gemini), platform.claude.com/docs
+# (Claude), cloud.google.com/model-garden/partner-models/pricing (gpt-oss),
+# models.litellm.ai (Llama, Gemma via Vertex MaaS), docs.z.ai (GLM).
+# Re-check before the final sweep: Gemini 3.8 Flash doubles on 2027-01-01, and
+# Gemini 4 Argon is deprecated on 2026-12-15 (requests route to Gemini 4 Carbon).
+[_meta]
+version = "2026-12-11"
+currency = "USD"
+
+[gemini-4-argon]
+input = 4.00
+output = 20.00
+cache_read = 0.20      # implicit caching only
+
+[gemini-3.8-flash]
+input = 0.75
+output = 3.75
+cache_read = 0.075
+
+[gemini-3.1-pro-preview]
+input = 2.00
+output = 12.00
+cache_read = 0.20
+note = "prompts over 200k tokens bill at $4.00 in / $18.00 out"
+
+[claude-opus-5-5]
+input = 4.00
+output = 20.00
+cache_read = 0.20
+cache_write = 5.00     # 5-minute cache; 1-hour write is $8.00
+
+[glm-5.2]
+input = 1.40
+output = 4.40
+cache_read = 0.26
+
+[gpt-oss-120b]
+input = 0.09
+output = 0.36
+
+[gemma-4-26b]
+input = 0.15
+output = 0.60
+
+[llama-4-maverick]
+input = 0.35
+output = 1.15

@@ -1,0 +1,75 @@
+# List prices in USD per 1M tokens, checked 2026-12-11.
+# Sources: ai.google.dev/gemini-api/docs/pricing (Gemini), platform.claude.com/docs
+# (Claude), cloud.google.com/model-garden/partner-models/pricing (gpt-oss),
+# models.litellm.ai (Llama, Gemma via Vertex MaaS), docs.z.ai (GLM).
+# Re-check before the final sweep: Gemini 3.8 Flash doubles on 2027-01-01, and
+# Gemini 4 Argon is deprecated on 2026-12-15 (requests route to Gemini 4 Carbon).
+#
+# UNCONFIRMED (checked 2026-12-10): the Argon deprecation date above is the spec's statement; no
+# official page, the kit repo or the third-party summary mentions it. No official PLE price table
+# exists either: every number below is the spec's reading of the vendors' list-price pages.
+#
+# fix: table names with a dot are quoted. `[gemini-3.8-flash]` is TOML for table "gemini-3" with
+# sub-table "8-flash", so three models were never found by name and were priced at $0 (CHANGES #6).
+# fix: dated entries. A table named "<model>@<YYYY-MM-DD>" overrides the fields it lists from that
+# date on; `collect.py --price-date <date>` (or `--recost --price-date <date>`) applies them and
+# stamps rows with prices_version "<version>@<date>". Without --price-date the table is used as
+# written (CHANGES #7).
+# The three models the kit's docs/models.md adds (gemini-4-carbon, -neon, -hydrogen) have NO entry:
+# the spec gives no list price for them. Their cost_usd stays null ("no_price") until you add the
+# official per-token prices here. Do not estimate them from the leaderboard's $/task column.
+[_meta]
+version = "2026-12-11"
+currency = "USD"
+# fix: the cost rule is stated, not inferred from the model name (CHANGES #5). Leave this unset to
+# use collect.py's per-family table (every family: input_includes_cache_read, the kit's usage
+# convention). Set it here, or as `cost_rule = "..."` inside one model's table, to override:
+# cost_rule = "input_includes_cache_read"
+
+[gemini-4-argon]
+input = 4.00
+output = 20.00
+cache_read = 0.20      # implicit caching only
+
+["gemini-3.8-flash"]
+input = 0.75
+output = 3.75
+cache_read = 0.075
+
+# Announced change (spec section 5.3: "$0.75/$3.75 to $1.50/$7.50" on 2027-01-01). The spec does not
+# state the new cache-read price, so it is NOT overridden here: UNCONFIRMED, check the price page.
+["gemini-3.8-flash@2027-01-01"]
+input = 1.50
+output = 7.50
+
+["gemini-3.1-pro-preview"]
+input = 2.00
+output = 12.00
+cache_read = 0.20
+note = "prompts over 200k tokens bill at $4.00 in / $18.00 out"
+# The long-prompt tier is NOT modelled (per-request prompt sizes are not in results.json): rows of
+# this model get cost_flags "tier_unmodelled" and their cost_usd is a lower bound (CHANGES #34).
+tiered = true
+
+[claude-opus-5-5]
+input = 4.00
+output = 20.00
+cache_read = 0.20
+cache_write = 5.00     # 5-minute cache; 1-hour write is $8.00
+
+["glm-5.2"]
+input = 1.40
+output = 4.40
+cache_read = 0.26
+
+[gpt-oss-120b]
+input = 0.09
+output = 0.36
+
+[gemma-4-26b]
+input = 0.15
+output = 0.60
+
+[llama-4-maverick]
+input = 0.35
+output = 1.15
