@@ -1,0 +1,3 @@
+Review the deliverables for the task below against {{LEDGER}}. {{MINUTES_LEFT}} minutes remain.
+
+{{TASK}}

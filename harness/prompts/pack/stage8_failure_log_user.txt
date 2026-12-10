@@ -1,0 +1,6 @@
+Log this task's failures for the run manifest.
+
+Task id: {{TASK_ID}}
+Stage timeline and tool errors: {{TRACE}}
+Review rounds and gaps: {{FIX_LIST}}
+Minutes used per stage: {{TIMINGS}}

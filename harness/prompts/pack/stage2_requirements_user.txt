@@ -1,0 +1,7 @@
+Extract the requirements for the task below into {{LEDGER}}.
+
+Inventory report:
+{{INVENTORY}}
+
+Task:
+{{TASK}}

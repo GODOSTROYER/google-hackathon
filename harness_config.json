@@ -1,0 +1,13 @@
+{
+  "cell_id": "default",
+  "effort": "auto",
+  "max_turns": 160,
+  "context_policy": "digest",
+  "verify_loop": "plan-then-verify",
+  "deliverable_first": true,
+  "cache": true,
+  "tool_surface": "full",
+  "prompt_variant": "router",
+  "max_total_tokens": 30000000,
+  "time_budget_min": 0.0
+}

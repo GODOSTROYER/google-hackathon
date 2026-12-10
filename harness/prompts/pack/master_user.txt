@@ -1,0 +1,3 @@
+Run the full loop on the task below: probe, requirement ledger, plan, compute, write the deliverables, self-review, repair and close, then the failure log. {{MINUTES_LEFT}} minutes remain on the task clock. Write the ledger to {{LEDGER}}. This stage's budget is {{BUDGET}}.
+
+{{TASK}}
